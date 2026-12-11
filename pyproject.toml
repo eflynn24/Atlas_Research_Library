@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-library-platform"
+version = "0.1.0"
+description = "Local metadata-first research library collection and manifest pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.1",
+  "httpx>=0.27",
+  "polars>=1.12",
+  "pyarrow>=18",
+  "PyYAML>=6.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+libgen = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*", "frontend*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+frontend = ["index.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

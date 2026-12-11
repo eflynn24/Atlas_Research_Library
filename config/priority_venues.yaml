@@ -1,0 +1,23 @@
+# Names are discovery seeds only. The resolver records OpenAlex source IDs and
+# DBLP venue keys from source responses; IDs are never constructed from names.
+venues:
+  - category: Computer Science & Software Engineering
+    names: [ACM Computing Surveys, IEEE Transactions on Software Engineering, International Conference on Software Engineering, ACM SIGSOFT Symposium on the Foundations of Software Engineering, ACM SIGPLAN Conference on Programming Language Design and Implementation]
+  - category: Artificial Intelligence & Machine Learning
+    names: [Nature Machine Intelligence, Journal of Machine Learning Research, Neural Information Processing Systems, International Conference on Machine Learning, International Conference on Learning Representations, AAAI Conference on Artificial Intelligence, Association for Computational Linguistics]
+  - category: Systems, Networking & Cybersecurity
+    names: [ACM SIGCOMM, USENIX Symposium on Networked Systems Design and Implementation, USENIX Security Symposium, IEEE Symposium on Security and Privacy, ACM Conference on Computer and Communications Security, Operating Systems Design and Implementation]
+  - category: Statistics & Data Science
+    names: [Journal of the American Statistical Association, The Annals of Statistics, Journal of Machine Learning Research, Journal of Computational and Graphical Statistics, KDD]
+  - category: Mathematics & Optimization
+    names: [Mathematical Programming, SIAM Journal on Optimization, Operations Research, SIAM Journal on Numerical Analysis, Journal of the ACM]
+  - category: Embedded Software & Firmware
+    names: [IEEE Transactions on Computers, ACM Transactions on Embedded Computing Systems, IEEE Real-Time Systems Symposium, Design Automation Conference]
+  - category: Psychology & Computational Neuroscience
+    names: [Nature Neuroscience, Journal of Neuroscience, Psychological Review, Psychological Methods, Cognitive Science]
+  - category: Robotics & Autonomous Systems
+    names: [IEEE Transactions on Robotics, International Journal of Robotics Research, IEEE International Conference on Robotics and Automation, Robotics: Science and Systems]
+  - category: Mechanical Engineering & CAD
+    names: [Computer-Aided Design, ASME Journal of Mechanical Design, Journal of Mechanical Engineering Science, Additive Manufacturing]
+  - category: Technical Books & Documentation
+    names: []

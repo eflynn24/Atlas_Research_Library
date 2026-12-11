@@ -1,0 +1,42 @@
+[storage]
+total_tb = 7.5
+default_estimated_document_bytes = 8000000
+
+[storage.quotas]
+"Computer Science & Software Engineering" = 1.25
+"Artificial Intelligence & Machine Learning" = 1.00
+"Systems, Networking & Cybersecurity" = 1.00
+"Statistics & Data Science" = 0.75
+"Mathematics & Optimization" = 0.75
+"Embedded Software & Firmware" = 0.50
+"Psychology & Computational Neuroscience" = 0.50
+"Robotics & Autonomous Systems" = 0.50
+"Mechanical Engineering & CAD" = 0.25
+"Technical Books & Documentation" = 0.25
+"Metadata, Search Indexes & Reserve" = 0.75
+
+[selection.weights]
+citations = 0.45
+influential_citations = 0.20
+open_access = 0.20
+recency = 0.15
+
+[sources.openalex]
+url = "https://api.openalex.org/works"
+# mailto = "researcher@example.org"
+
+[sources.crossref]
+url = "https://api.crossref.org/works"
+
+[sources.semantic_scholar]
+url = "https://api.semanticscholar.org/graph/v1/paper/search"
+
+[sources.arxiv]
+url = "https://export.arxiv.org/api/query"
+
+[sources.dblp]
+url = "https://dblp.org/search/publ/api"
+
+[sources.pubmed]
+search_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+summary_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"

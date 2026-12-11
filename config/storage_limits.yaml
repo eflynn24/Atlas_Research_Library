@@ -1,0 +1,15 @@
+total_tb: 7.5
+default_estimated_article_bytes: 3000000
+estimated_book_bytes: 20000000
+quotas_tb:
+  Computer Science & Software Engineering: 1.25
+  Artificial Intelligence & Machine Learning: 1.00
+  Systems, Networking & Cybersecurity: 1.00
+  Statistics & Data Science: 0.75
+  Mathematics & Optimization: 0.75
+  Embedded Software & Firmware: 0.50
+  Psychology & Computational Neuroscience: 0.50
+  Robotics & Autonomous Systems: 0.50
+  Mechanical Engineering & CAD: 0.25
+  Technical Books & Documentation: 0.25
+  Metadata, Search Indexes & Reserve: 0.75

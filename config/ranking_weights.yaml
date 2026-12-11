@@ -1,0 +1,29 @@
+# Phase 1 pilot scorer weights currently consumed by the lightweight ranker.
+selection_weights:
+  citations: 0.45
+  influential_citations: 0.20
+  open_access: 0.20
+  recency: 0.15
+
+# Target Phase 2 publication-quality model. Missing metadata remains null and
+# must not be inferred as a measured score.
+publication_scoring_weights:
+  subject_relevance: 0.30
+  normalized_citation_impact: 0.20
+  publication_venue: 0.15
+  technical_depth: 0.10
+  recency: 0.10
+  reproducibility: 0.10
+  foundational_importance: 0.05
+
+# Textbook scores use observed catalog evidence only. Missing factors remain null
+# and weights are renormalized over available factors by the selection pipeline.
+textbook_scoring_weights:
+  subject_relevance: 0.25
+  comprehensiveness: 0.15
+  educational_quality: 0.15
+  university_adoption: 0.15
+  technical_depth: 0.10
+  author_credibility: 0.05
+  edition_relevance: 0.10
+  practical_exercises: 0.05

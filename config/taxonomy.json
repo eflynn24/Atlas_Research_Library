@@ -1,0 +1,5534 @@
+{
+  "schema_version": "research-library-taxonomy-v1",
+  "created_at": "2026-12-11T03:11:04Z",
+  "purpose": "Configured category taxonomy and source-resolved academic identifiers for metadata discovery; this file contains configuration, not publication records.",
+  "sources": {
+    "openalex": {
+      "entity": "topics",
+      "source_url": "https://api.openalex.org/topics",
+      "retrieved_entities": 4516,
+      "retrieved_at": "2026-12-11T03:11:04Z",
+      "pagination": "numbered pages per-page=200; anonymous cursor pagination returned API key required",
+      "id_pattern": "T followed by digits",
+      "mapping_method": "local lexical match against OpenAlex topic display names and official topic keywords; match_score is a computed matching heuristic, not an OpenAlex relevance score",
+      "field_and_subfield_ids": "copied from the retrieved topic hierarchy"
+    },
+    "arxiv": {
+      "source_url": "https://arxiv.org/category_taxonomy",
+      "retrieved_entities": 146,
+      "retrieved_at": "2026-12-11T03:11:04Z",
+      "mapping_method": "category-level curation against the official arXiv code and label list; all emitted codes were present on the source page"
+    },
+    "dblp": {
+      "source_url": "https://dblp.org/",
+      "taxonomy_status": "DBLP is a bibliographic/venue index, not a general subject taxonomy; venue identifiers should be resolved from its venue catalog before use."
+    },
+    "semantic_scholar": {
+      "source_url": "https://api.semanticscholar.org/graph/v1/",
+      "taxonomy_status": "Used for citation/related-paper enrichment; no category identifier is fabricated here."
+    },
+    "crossref": {
+      "source_url": "https://api.crossref.org/",
+      "taxonomy_status": "Used for DOI and bibliographic validation; no category identifier is fabricated here."
+    },
+    "pubmed": {
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "taxonomy_status": "MeSH identifiers require separate record-level retrieval; none are fabricated in this taxonomy."
+    }
+  },
+  "collection_targets": {
+    "currency": "counts are targets, not observed corpus sizes",
+    "batch_names": [
+      "pilot",
+      "initial",
+      "large_scale",
+      "expanded",
+      "final"
+    ],
+    "batch_total_targets": [
+      10000,
+      100000,
+      500000,
+      1000000,
+      2179163
+    ],
+    "pilot_per_category": 1000,
+    "final_total_publications": 2179163,
+    "estimated_average_article_bytes": 3000000,
+    "estimated_technical_book_bytes": 20000000,
+    "full_text_downloads_during_phases_1_to_3": false
+  },
+  "manifest_schemas": {
+    "publication": "The category manifests use the exact research-library-publication-v1 schema documented in README and the manifest generator.",
+    "simplified": {
+      "fields": [
+        "id",
+        "title",
+        "doi",
+        "category",
+        "priority"
+      ],
+      "id_source": "verified OpenAlex ID, DOI, or another stable source identifier"
+    }
+  },
+  "categories": [
+    {
+      "id": "cs_software",
+      "name": "Computer Science & Software Engineering",
+      "aliases": [
+        "computer science",
+        "software engineering",
+        "informatics"
+      ],
+      "storage_quota_tb": 1.25,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 416666,
+      "batch_targets": [
+        1000,
+        18209,
+        94691,
+        190293,
+        416666
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "26",
+          "name": "Mathematics",
+          "source_url": "https://api.openalex.org/fields/26"
+        },
+        {
+          "id": "32",
+          "name": "Psychology",
+          "source_url": "https://api.openalex.org/fields/32"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1710",
+          "name": "Information Systems",
+          "source_url": "https://api.openalex.org/subfields/1710"
+        },
+        {
+          "id": "1705",
+          "name": "Computer Networks and Communications",
+          "source_url": "https://api.openalex.org/subfields/1705"
+        },
+        {
+          "id": "1704",
+          "name": "Computer Graphics and Computer-Aided Design",
+          "source_url": "https://api.openalex.org/subfields/1704"
+        },
+        {
+          "id": "1712",
+          "name": "Software",
+          "source_url": "https://api.openalex.org/subfields/1712"
+        },
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "3303",
+          "name": "Development",
+          "source_url": "https://api.openalex.org/subfields/3303"
+        },
+        {
+          "id": "1708",
+          "name": "Hardware and Architecture",
+          "source_url": "https://api.openalex.org/subfields/1708"
+        },
+        {
+          "id": "1706",
+          "name": "Computer Science Applications",
+          "source_url": "https://api.openalex.org/subfields/1706"
+        },
+        {
+          "id": "1703",
+          "name": "Computational Theory and Mathematics",
+          "source_url": "https://api.openalex.org/subfields/1703"
+        },
+        {
+          "id": "2612",
+          "name": "Numerical Analysis",
+          "source_url": "https://api.openalex.org/subfields/2612"
+        },
+        {
+          "id": "2202",
+          "name": "Aerospace Engineering",
+          "source_url": "https://api.openalex.org/subfields/2202"
+        },
+        {
+          "id": "3204",
+          "name": "Developmental and Educational Psychology",
+          "source_url": "https://api.openalex.org/subfields/3204"
+        },
+        {
+          "id": "3312",
+          "name": "Sociology and Political Science",
+          "source_url": "https://api.openalex.org/subfields/3312"
+        },
+        {
+          "id": "3307",
+          "name": "Human Factors and Ergonomics",
+          "source_url": "https://api.openalex.org/subfields/3307"
+        },
+        {
+          "id": "3207",
+          "name": "Social Psychology",
+          "source_url": "https://api.openalex.org/subfields/3207"
+        },
+        {
+          "id": "1709",
+          "name": "Human-Computer Interaction",
+          "source_url": "https://api.openalex.org/subfields/1709"
+        },
+        {
+          "id": "2208",
+          "name": "Electrical and Electronic Engineering",
+          "source_url": "https://api.openalex.org/subfields/2208"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Algorithms and data structures",
+          "openalex_topics": [
+            {
+              "id": "T10538",
+              "name": "Data Mining Algorithms and Applications",
+              "match_score": 0.62,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 60913
+            },
+            {
+              "id": "T10772",
+              "name": "Distributed systems and fault tolerance",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 84173
+            },
+            {
+              "id": "T10996",
+              "name": "Computational Geometry and Mesh Generation",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1704",
+              "subfield": "Computer Graphics and Computer-Aided Design",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 52829
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software architecture",
+          "openalex_topics": [
+            {
+              "id": "T10639",
+              "name": "Advanced Software Engineering Methodologies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 105118
+            },
+            {
+              "id": "T13382",
+              "name": "Robotics and Automated Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 39465
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Design patterns",
+          "openalex_topics": [
+            {
+              "id": "T12490",
+              "name": "Software Engineering and Design Patterns",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3303",
+              "subfield": "Development",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 32195
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Programming languages",
+          "openalex_topics": [
+            {
+              "id": "T10054",
+              "name": "Parallel Computing and Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 272010
+            },
+            {
+              "id": "T10126",
+              "name": "Logic, programming, and type systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 239428
+            },
+            {
+              "id": "T12797",
+              "name": "History of Computing Technologies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1706",
+              "subfield": "Computer Science Applications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 67374
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Compilers and interpreters",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Object-oriented programming",
+          "openalex_topics": [
+            {
+              "id": "T10126",
+              "name": "Logic, programming, and type systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 239428
+            },
+            {
+              "id": "T10260",
+              "name": "Software Engineering Research",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 115504
+            },
+            {
+              "id": "T10317",
+              "name": "Advanced Database Systems and Queries",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 154084
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Functional programming",
+          "openalex_topics": [
+            {
+              "id": "T10126",
+              "name": "Logic, programming, and type systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 239428
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software testing and debugging",
+          "openalex_topics": [
+            {
+              "id": "T10743",
+              "name": "Software Testing and Debugging Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 107952
+            },
+            {
+              "id": "T12423",
+              "name": "Software Reliability and Analysis Research",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 11945
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Formal verification",
+          "openalex_topics": [
+            {
+              "id": "T10126",
+              "name": "Logic, programming, and type systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 239428
+            },
+            {
+              "id": "T10142",
+              "name": "Formal Methods in Verification",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 92403
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software performance optimization",
+          "openalex_topics": [
+            {
+              "id": "T10963",
+              "name": "Advanced Optimization Algorithms Research",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2612",
+              "subfield": "Numerical Analysis",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 75157
+            },
+            {
+              "id": "T10944",
+              "name": "Turbomachinery Performance and Optimization",
+              "match_score": 0.62,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2202",
+              "subfield": "Aerospace Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 130520
+            },
+            {
+              "id": "T12127",
+              "name": "Software System Performance and Reliability",
+              "match_score": 0.592,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 45166
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Game development",
+          "openalex_topics": [
+            {
+              "id": "T10731",
+              "name": "Educational Games and Gamification",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3204",
+              "subfield": "Developmental and Educational Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 195694
+            },
+            {
+              "id": "T11197",
+              "name": "Digital Games and Media",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3312",
+              "subfield": "Sociology and Political Science",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 135382
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computer graphics",
+          "openalex_topics": [
+            {
+              "id": "T10481",
+              "name": "Computer Graphics and Visualization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1704",
+              "subfield": "Computer Graphics and Computer-Aided Design",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 154557
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "API development",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Human-computer interaction",
+          "openalex_topics": [
+            {
+              "id": "T10525",
+              "name": "Human-Automation Interaction and Safety",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3307",
+              "subfield": "Human Factors and Ergonomics",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 102500
+            },
+            {
+              "id": "T10709",
+              "name": "Social Robot Interaction and HRI",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3207",
+              "subfield": "Social Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 67147
+            },
+            {
+              "id": "T10803",
+              "name": "Innovative Human-Technology Interaction",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1709",
+              "subfield": "Human-Computer Interaction",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 62969
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software development methodologies",
+          "openalex_topics": [
+            {
+              "id": "T10430",
+              "name": "Software Engineering Techniques and Practices",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 195185
+            },
+            {
+              "id": "T12238",
+              "name": "Green IT and Sustainability",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 26866
+            },
+            {
+              "id": "T12479",
+              "name": "Web Application Security Vulnerabilities",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 33114
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.CC",
+          "name": "Computational Complexity",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.DS",
+          "name": "Data Structures and Algorithms",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.FL",
+          "name": "Formal Languages and Automata Theory",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.LO",
+          "name": "Logic in Computer Science",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.PL",
+          "name": "Programming Languages",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.PF",
+          "name": "Performance",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.SE",
+          "name": "Software Engineering",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.HC",
+          "name": "Human-Computer Interaction",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.GR",
+          "name": "Graphics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.GT",
+          "name": "Computer Science and Game Theory",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.MS",
+          "name": "Mathematical Software",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "ai_ml",
+      "name": "Artificial Intelligence & Machine Learning",
+      "aliases": [
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "storage_quota_tb": 1,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 333333,
+      "batch_targets": [
+        1000,
+        14767,
+        75953,
+        152435,
+        333333
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "13",
+          "name": "Biochemistry, Genetics and Molecular Biology",
+          "source_url": "https://api.openalex.org/fields/13"
+        },
+        {
+          "id": "27",
+          "name": "Medicine",
+          "source_url": "https://api.openalex.org/fields/27"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "1707",
+          "name": "Computer Vision and Pattern Recognition",
+          "source_url": "https://api.openalex.org/subfields/1707"
+        },
+        {
+          "id": "2208",
+          "name": "Electrical and Electronic Engineering",
+          "source_url": "https://api.openalex.org/subfields/2208"
+        },
+        {
+          "id": "1312",
+          "name": "Molecular Biology",
+          "source_url": "https://api.openalex.org/subfields/1312"
+        },
+        {
+          "id": "2718",
+          "name": "Health Informatics",
+          "source_url": "https://api.openalex.org/subfields/2718"
+        },
+        {
+          "id": "3307",
+          "name": "Human Factors and Ergonomics",
+          "source_url": "https://api.openalex.org/subfields/3307"
+        },
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "3304",
+          "name": "Education",
+          "source_url": "https://api.openalex.org/subfields/3304"
+        },
+        {
+          "id": "3320",
+          "name": "Political Science and International Relations",
+          "source_url": "https://api.openalex.org/subfields/3320"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Supervised and unsupervised learning",
+          "openalex_topics": [
+            {
+              "id": "T12072",
+              "name": "Machine Learning and Algorithms",
+              "match_score": 0.592,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 27881
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Deep learning",
+          "openalex_topics": [
+            {
+              "id": "T11612",
+              "name": "Stochastic Gradient Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 24282
+            },
+            {
+              "id": "T11689",
+              "name": "Adversarial Robustness in Machine Learning",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 58581
+            },
+            {
+              "id": "T12026",
+              "name": "Explainable Artificial Intelligence (XAI)",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 52515
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Neural network architectures",
+          "openalex_topics": [
+            {
+              "id": "T10320",
+              "name": "Neural Networks and Applications",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 134613
+            },
+            {
+              "id": "T10036",
+              "name": "Advanced Neural Network Applications",
+              "match_score": 0.62,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1707",
+              "subfield": "Computer Vision and Pattern Recognition",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 210480
+            },
+            {
+              "id": "T10502",
+              "name": "Advanced Memory and Neural Computing",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 78993
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Large language models",
+          "openalex_topics": [
+            {
+              "id": "T11714",
+              "name": "Multimodal Machine Learning Applications",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1707",
+              "subfield": "Computer Vision and Pattern Recognition",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 66427
+            },
+            {
+              "id": "T10028",
+              "name": "Topic Modeling",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 177338
+            },
+            {
+              "id": "T12254",
+              "name": "Machine Learning in Bioinformatics",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "13",
+              "field": "Biochemistry, Genetics and Molecular Biology",
+              "subfield_id": "1312",
+              "subfield": "Molecular Biology",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 22370
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Transformers",
+          "openalex_topics": [
+            {
+              "id": "T11343",
+              "name": "Power Transformer Diagnostics and Insulation",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 36962
+            },
+            {
+              "id": "T12300",
+              "name": "Advanced Electrical Measurement Techniques",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 51749
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Natural language processing",
+          "openalex_topics": [
+            {
+              "id": "T10181",
+              "name": "Natural Language Processing Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 204367
+            },
+            {
+              "id": "T11710",
+              "name": "Biomedical Text Mining and Ontologies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "27",
+              "field": "Medicine",
+              "subfield_id": "2718",
+              "subfield": "Health Informatics",
+              "domain_id": "4",
+              "domain": "Health Sciences",
+              "works_count": 41840
+            },
+            {
+              "id": "T13702",
+              "name": "Machine Learning in Healthcare",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 25352
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computer vision",
+          "openalex_topics": [
+            {
+              "id": "T12006",
+              "name": "Ergonomics and Musculoskeletal Disorders",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3307",
+              "subfield": "Human Factors and Ergonomics",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 100285
+            },
+            {
+              "id": "T13674",
+              "name": "Computer Science and Engineering",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 16012
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Reinforcement learning",
+          "openalex_topics": [
+            {
+              "id": "T10462",
+              "name": "Reinforcement Learning in Robotics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 93071
+            },
+            {
+              "id": "T12794",
+              "name": "Adaptive Dynamic Programming Control",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 13162
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Generative AI",
+          "openalex_topics": [
+            {
+              "id": "T12380",
+              "name": "Authorship Attribution and Profiling",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 16203
+            },
+            {
+              "id": "T13851",
+              "name": "Law, AI, and Intellectual Property",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 12826
+            },
+            {
+              "id": "T14414",
+              "name": "Artificial Intelligence in Education",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3304",
+              "subfield": "Education",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 151331
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "AI agents",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Retrieval-augmented generation",
+          "openalex_topics": [
+            {
+              "id": "T10028",
+              "name": "Topic Modeling",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 177338
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Model quantization",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Inference optimization",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "MLOps",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Explainable AI",
+          "openalex_topics": [
+            {
+              "id": "T12026",
+              "name": "Explainable Artificial Intelligence (XAI)",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 52515
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Transfer learning",
+          "openalex_topics": [
+            {
+              "id": "T12210",
+              "name": "Policy Transfer and Learning",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3320",
+              "subfield": "Political Science and International Relations",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 14761
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Neural architecture search",
+          "openalex_topics": [
+            {
+              "id": "T10036",
+              "name": "Advanced Neural Network Applications",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1707",
+              "subfield": "Computer Vision and Pattern Recognition",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 210480
+            },
+            {
+              "id": "T10320",
+              "name": "Neural Networks and Applications",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 134613
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.AI",
+          "name": "Artificial Intelligence",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.LG",
+          "name": "Machine Learning",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CL",
+          "name": "Computation and Language",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CV",
+          "name": "Computer Vision and Pattern Recognition",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.NE",
+          "name": "Neural and Evolutionary Computing",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.IR",
+          "name": "Information Retrieval",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.MA",
+          "name": "Multiagent Systems",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.ML",
+          "name": "Machine Learning",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "systems_networking_security",
+      "name": "Systems, Networking & Cybersecurity",
+      "aliases": [
+        "computer networks",
+        "networking",
+        "cybersecurity",
+        "security",
+        "operating systems"
+      ],
+      "storage_quota_tb": 1,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 333333,
+      "batch_targets": [
+        1000,
+        14767,
+        75952,
+        152434,
+        333333
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "31",
+          "name": "Physics and Astronomy",
+          "source_url": "https://api.openalex.org/fields/31"
+        },
+        {
+          "id": "25",
+          "name": "Materials Science",
+          "source_url": "https://api.openalex.org/fields/25"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1708",
+          "name": "Hardware and Architecture",
+          "source_url": "https://api.openalex.org/subfields/1708"
+        },
+        {
+          "id": "1710",
+          "name": "Information Systems",
+          "source_url": "https://api.openalex.org/subfields/1710"
+        },
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "3304",
+          "name": "Education",
+          "source_url": "https://api.openalex.org/subfields/3304"
+        },
+        {
+          "id": "2208",
+          "name": "Electrical and Electronic Engineering",
+          "source_url": "https://api.openalex.org/subfields/2208"
+        },
+        {
+          "id": "1705",
+          "name": "Computer Networks and Communications",
+          "source_url": "https://api.openalex.org/subfields/1705"
+        },
+        {
+          "id": "3320",
+          "name": "Political Science and International Relations",
+          "source_url": "https://api.openalex.org/subfields/3320"
+        },
+        {
+          "id": "3107",
+          "name": "Atomic and Molecular Physics, and Optics",
+          "source_url": "https://api.openalex.org/subfields/3107"
+        },
+        {
+          "id": "2209",
+          "name": "Industrial and Manufacturing Engineering",
+          "source_url": "https://api.openalex.org/subfields/2209"
+        },
+        {
+          "id": "2205",
+          "name": "Civil and Structural Engineering",
+          "source_url": "https://api.openalex.org/subfields/2205"
+        },
+        {
+          "id": "2507",
+          "name": "Polymers and Plastics",
+          "source_url": "https://api.openalex.org/subfields/2507"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Operating systems",
+          "openalex_topics": [
+            {
+              "id": "T10933",
+              "name": "Real-Time Systems Scheduling",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 55483
+            },
+            {
+              "id": "T12799",
+              "name": "Mobile and Web Applications",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 143503
+            },
+            {
+              "id": "T12941",
+              "name": "Embedded Systems and FPGA Design",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 81343
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Linux kernel",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computer architecture",
+          "openalex_topics": [
+            {
+              "id": "T10054",
+              "name": "Parallel Computing and Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 272010
+            },
+            {
+              "id": "T11283",
+              "name": "Experimental Learning in Engineering",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3304",
+              "subfield": "Education",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 80205
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Distributed systems",
+          "openalex_topics": [
+            {
+              "id": "T10148",
+              "name": "Advanced MIMO Systems Optimization",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 50307
+            },
+            {
+              "id": "T10249",
+              "name": "Distributed Control Multi-Agent Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 69605
+            },
+            {
+              "id": "T10270",
+              "name": "Blockchain Technology Applications and Security",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 167311
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Parallel computing",
+          "openalex_topics": [
+            {
+              "id": "T10054",
+              "name": "Parallel Computing and Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 272010
+            },
+            {
+              "id": "T10715",
+              "name": "Distributed and Parallel Computing Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 97993
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Cloud computing",
+          "openalex_topics": [
+            {
+              "id": "T10101",
+              "name": "Cloud Computing and Resource Management",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 156760
+            },
+            {
+              "id": "T10273",
+              "name": "IoT and Edge/Fog Computing",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 82005
+            },
+            {
+              "id": "T10761",
+              "name": "Vehicular Ad Hoc Networks (VANETs)",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 56580
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computer networking",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Network protocols",
+          "openalex_topics": [
+            {
+              "id": "T12203",
+              "name": "Mobile Agent-Based Network Management",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 33758
+            },
+            {
+              "id": "T14455",
+              "name": "Technology and Education Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 62199
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Cybersecurity",
+          "openalex_topics": [
+            {
+              "id": "T10734",
+              "name": "Information and Cyber Security",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 160343
+            },
+            {
+              "id": "T10917",
+              "name": "Smart Grid Security and Resilience",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 32356
+            },
+            {
+              "id": "T12221",
+              "name": "Cybersecurity and Cyber Warfare Studies",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3320",
+              "subfield": "Political Science and International Relations",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 40645
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Cryptography",
+          "openalex_topics": [
+            {
+              "id": "T10020",
+              "name": "Quantum Information and Cryptography",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "31",
+              "field": "Physics and Astronomy",
+              "subfield_id": "3107",
+              "subfield": "Atomic and Molecular Physics, and Optics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 135334
+            },
+            {
+              "id": "T10237",
+              "name": "Cryptography and Data Security",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 116048
+            },
+            {
+              "id": "T10951",
+              "name": "Cryptographic Implementations and Security",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 70161
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Database systems",
+          "openalex_topics": [
+            {
+              "id": "T10317",
+              "name": "Advanced Database Systems and Queries",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 154084
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Storage systems",
+          "openalex_topics": [
+            {
+              "id": "T11181",
+              "name": "Advanced Data Storage Technologies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 72795
+            },
+            {
+              "id": "T11814",
+              "name": "Advanced Manufacturing and Logistics Optimization",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2209",
+              "subfield": "Industrial and Manufacturing Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 69210
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Virtualization",
+          "openalex_topics": [
+            {
+              "id": "T10101",
+              "name": "Cloud Computing and Resource Management",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 156760
+            },
+            {
+              "id": "T10714",
+              "name": "Software-Defined Networks and 5G",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 72269
+            },
+            {
+              "id": "T11181",
+              "name": "Advanced Data Storage Technologies",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1705",
+              "subfield": "Computer Networks and Communications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 72795
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Docker and containers",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Kubernetes",
+          "openalex_topics": [
+            {
+              "id": "T10101",
+              "name": "Cloud Computing and Resource Management",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 156760
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "High-performance computing",
+          "openalex_topics": [
+            {
+              "id": "T10054",
+              "name": "Parallel Computing and Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 272010
+            },
+            {
+              "id": "T10687",
+              "name": "Innovative concrete reinforcement materials",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2205",
+              "subfield": "Civil and Structural Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 89445
+            },
+            {
+              "id": "T12084",
+              "name": "Synthesis and properties of polymers",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "25",
+              "field": "Materials Science",
+              "subfield_id": "2507",
+              "subfield": "Polymers and Plastics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 44096
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Memory management",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.AR",
+          "name": "Hardware Architecture",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CR",
+          "name": "Cryptography and Security",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.DB",
+          "name": "Databases",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.DC",
+          "name": "Distributed, Parallel, and Cluster Computing",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.NI",
+          "name": "Networking and Internet Architecture",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.OS",
+          "name": "Operating Systems",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.PF",
+          "name": "Performance",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.SY",
+          "name": "Systems and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CY",
+          "name": "Computers and Society",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "statistics_data_science",
+      "name": "Statistics & Data Science",
+      "aliases": [
+        "statistics",
+        "data science",
+        "data mining"
+      ],
+      "storage_quota_tb": 0.75,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 250000,
+      "batch_targets": [
+        1000,
+        11325,
+        57214,
+        114576,
+        250000
+      ],
+      "openalex_fields": [
+        {
+          "id": "26",
+          "name": "Mathematics",
+          "source_url": "https://api.openalex.org/fields/26"
+        },
+        {
+          "id": "18",
+          "name": "Decision Sciences",
+          "source_url": "https://api.openalex.org/fields/18"
+        },
+        {
+          "id": "32",
+          "name": "Psychology",
+          "source_url": "https://api.openalex.org/fields/32"
+        },
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "20",
+          "name": "Economics, Econometrics and Finance",
+          "source_url": "https://api.openalex.org/fields/20"
+        },
+        {
+          "id": "23",
+          "name": "Environmental Science",
+          "source_url": "https://api.openalex.org/fields/23"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "2613",
+          "name": "Statistics and Probability",
+          "source_url": "https://api.openalex.org/subfields/2613"
+        },
+        {
+          "id": "1803",
+          "name": "Management Science and Operations Research",
+          "source_url": "https://api.openalex.org/subfields/1803"
+        },
+        {
+          "id": "2611",
+          "name": "Modeling and Simulation",
+          "source_url": "https://api.openalex.org/subfields/2611"
+        },
+        {
+          "id": "3205",
+          "name": "Experimental and Cognitive Psychology",
+          "source_url": "https://api.openalex.org/subfields/3205"
+        },
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "3204",
+          "name": "Developmental and Educational Psychology",
+          "source_url": "https://api.openalex.org/subfields/3204"
+        },
+        {
+          "id": "2002",
+          "name": "Economics and Econometrics",
+          "source_url": "https://api.openalex.org/subfields/2002"
+        },
+        {
+          "id": "1711",
+          "name": "Signal Processing",
+          "source_url": "https://api.openalex.org/subfields/1711"
+        },
+        {
+          "id": "2303",
+          "name": "Ecology",
+          "source_url": "https://api.openalex.org/subfields/2303"
+        },
+        {
+          "id": "1710",
+          "name": "Information Systems",
+          "source_url": "https://api.openalex.org/subfields/1710"
+        },
+        {
+          "id": "3305",
+          "name": "Geography, Planning and Development",
+          "source_url": "https://api.openalex.org/subfields/3305"
+        },
+        {
+          "id": "1704",
+          "name": "Computer Graphics and Computer-Aided Design",
+          "source_url": "https://api.openalex.org/subfields/1704"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Descriptive and inferential statistics",
+          "openalex_topics": [
+            {
+              "id": "T11875",
+              "name": "Statistics Education and Methodologies",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 78827
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Regression analysis",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Bayesian statistics",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Multivariate statistics",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Structural equation modeling",
+          "openalex_topics": [
+            {
+              "id": "T10467",
+              "name": "Psychometric Methodologies and Testing",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 171329
+            },
+            {
+              "id": "T13286",
+              "name": "Modeling and Simulation Systems",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2611",
+              "subfield": "Modeling and Simulation",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 22237
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Factor analysis",
+          "openalex_topics": [
+            {
+              "id": "T10467",
+              "name": "Psychometric Methodologies and Testing",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 171329
+            },
+            {
+              "id": "T13141",
+              "name": "Statistical Methods and Applications",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 101879
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Psychometrics",
+          "openalex_topics": [
+            {
+              "id": "T10467",
+              "name": "Psychometric Methodologies and Testing",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 171329
+            },
+            {
+              "id": "T10853",
+              "name": "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3205",
+              "subfield": "Experimental and Cognitive Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 130055
+            },
+            {
+              "id": "T13283",
+              "name": "Mental Health Research Topics",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3205",
+              "subfield": "Experimental and Cognitive Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 12848
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Causal inference",
+          "openalex_topics": [
+            {
+              "id": "T10845",
+              "name": "Advanced Causal Inference Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 49172
+            },
+            {
+              "id": "T11303",
+              "name": "Bayesian Modeling and Causal Inference",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 44194
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Experimental design",
+          "openalex_topics": [
+            {
+              "id": "T10826",
+              "name": "Behavioral and Psychological Studies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3204",
+              "subfield": "Developmental and Educational Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 130006
+            },
+            {
+              "id": "T11798",
+              "name": "Optimal Experimental Design Methods",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 57900
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Time series analysis",
+          "openalex_topics": [
+            {
+              "id": "T11270",
+              "name": "Complex Systems and Time Series Analysis",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "20",
+              "field": "Economics, Econometrics and Finance",
+              "subfield_id": "2002",
+              "subfield": "Economics and Econometrics",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 37617
+            },
+            {
+              "id": "T12205",
+              "name": "Time Series Analysis and Forecasting",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1711",
+              "subfield": "Signal Processing",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 36915
+            },
+            {
+              "id": "T10111",
+              "name": "Remote Sensing in Agriculture",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "23",
+              "field": "Environmental Science",
+              "subfield_id": "2303",
+              "subfield": "Ecology",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 152950
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Statistical computing",
+          "openalex_topics": [
+            {
+              "id": "T13398",
+              "name": "Data Analysis with R",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 32790
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Missing data methods",
+          "openalex_topics": [
+            {
+              "id": "T10243",
+              "name": "Statistical Methods and Bayesian Inference",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 76811
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Longitudinal analysis",
+          "openalex_topics": [
+            {
+              "id": "T10243",
+              "name": "Statistical Methods and Bayesian Inference",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 76811
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Data mining",
+          "openalex_topics": [
+            {
+              "id": "T10538",
+              "name": "Data Mining Algorithms and Applications",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 60913
+            },
+            {
+              "id": "T10764",
+              "name": "Privacy-Preserving Technologies in Data",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 97251
+            },
+            {
+              "id": "T11106",
+              "name": "Data Management and Algorithms",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 35962
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Data visualization",
+          "openalex_topics": [
+            {
+              "id": "T10757",
+              "name": "Geographic Information Systems Studies",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3305",
+              "subfield": "Geography, Planning and Development",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 117474
+            },
+            {
+              "id": "T10799",
+              "name": "Data Visualization and Analytics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1704",
+              "subfield": "Computer Graphics and Computer-Aided Design",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 102459
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Survival analysis",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "stat.AP",
+          "name": "Applications",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.CO",
+          "name": "Computation",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.ME",
+          "name": "Methodology",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.ML",
+          "name": "Machine Learning",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.OT",
+          "name": "Other Statistics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.TH",
+          "name": "Statistics Theory",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "physics.data-an",
+          "name": "Data Analysis, Statistics and Probability",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "econ.EM",
+          "name": "Econometrics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "q-bio.QM",
+          "name": "Quantitative Methods",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "mathematics_optimization",
+      "name": "Mathematics & Optimization",
+      "aliases": [
+        "mathematics",
+        "optimization",
+        "operations research"
+      ],
+      "storage_quota_tb": 0.75,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 250000,
+      "batch_targets": [
+        1000,
+        11325,
+        57214,
+        114575,
+        250000
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "20",
+          "name": "Economics, Econometrics and Finance",
+          "source_url": "https://api.openalex.org/fields/20"
+        },
+        {
+          "id": "26",
+          "name": "Mathematics",
+          "source_url": "https://api.openalex.org/fields/26"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "18",
+          "name": "Decision Sciences",
+          "source_url": "https://api.openalex.org/fields/18"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "31",
+          "name": "Physics and Astronomy",
+          "source_url": "https://api.openalex.org/fields/31"
+        },
+        {
+          "id": "12",
+          "name": "Arts and Humanities",
+          "source_url": "https://api.openalex.org/fields/12"
+        },
+        {
+          "id": "14",
+          "name": "Business, Management and Accounting",
+          "source_url": "https://api.openalex.org/fields/14"
+        },
+        {
+          "id": "23",
+          "name": "Environmental Science",
+          "source_url": "https://api.openalex.org/fields/23"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1703",
+          "name": "Computational Theory and Mathematics",
+          "source_url": "https://api.openalex.org/subfields/1703"
+        },
+        {
+          "id": "2003",
+          "name": "Finance",
+          "source_url": "https://api.openalex.org/subfields/2003"
+        },
+        {
+          "id": "1712",
+          "name": "Software",
+          "source_url": "https://api.openalex.org/subfields/1712"
+        },
+        {
+          "id": "2611",
+          "name": "Modeling and Simulation",
+          "source_url": "https://api.openalex.org/subfields/2611"
+        },
+        {
+          "id": "2613",
+          "name": "Statistics and Probability",
+          "source_url": "https://api.openalex.org/subfields/2613"
+        },
+        {
+          "id": "2206",
+          "name": "Computational Mechanics",
+          "source_url": "https://api.openalex.org/subfields/2206"
+        },
+        {
+          "id": "2607",
+          "name": "Discrete Mathematics and Combinatorics",
+          "source_url": "https://api.openalex.org/subfields/2607"
+        },
+        {
+          "id": "2202",
+          "name": "Aerospace Engineering",
+          "source_url": "https://api.openalex.org/subfields/2202"
+        },
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "1803",
+          "name": "Management Science and Operations Research",
+          "source_url": "https://api.openalex.org/subfields/1803"
+        },
+        {
+          "id": "2610",
+          "name": "Mathematical Physics",
+          "source_url": "https://api.openalex.org/subfields/2610"
+        },
+        {
+          "id": "3320",
+          "name": "Political Science and International Relations",
+          "source_url": "https://api.openalex.org/subfields/3320"
+        },
+        {
+          "id": "2209",
+          "name": "Industrial and Manufacturing Engineering",
+          "source_url": "https://api.openalex.org/subfields/2209"
+        },
+        {
+          "id": "2604",
+          "name": "Applied Mathematics",
+          "source_url": "https://api.openalex.org/subfields/2604"
+        },
+        {
+          "id": "3109",
+          "name": "Statistical and Nonlinear Physics",
+          "source_url": "https://api.openalex.org/subfields/3109"
+        },
+        {
+          "id": "1211",
+          "name": "Philosophy",
+          "source_url": "https://api.openalex.org/subfields/1211"
+        },
+        {
+          "id": "1404",
+          "name": "Management Information Systems",
+          "source_url": "https://api.openalex.org/subfields/1404"
+        },
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "2210",
+          "name": "Mechanical Engineering",
+          "source_url": "https://api.openalex.org/subfields/2210"
+        },
+        {
+          "id": "2308",
+          "name": "Management, Monitoring, Policy and Law",
+          "source_url": "https://api.openalex.org/subfields/2308"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Linear algebra",
+          "openalex_topics": [
+            {
+              "id": "T10792",
+              "name": "Matrix Theory and Algorithms",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 146706
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Calculus",
+          "openalex_topics": [
+            {
+              "id": "T10067",
+              "name": "Stochastic processes and financial applications",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "20",
+              "field": "Economics, Econometrics and Finance",
+              "subfield_id": "2003",
+              "subfield": "Finance",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 129852
+            },
+            {
+              "id": "T10126",
+              "name": "Logic, programming, and type systems",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1712",
+              "subfield": "Software",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 239428
+            },
+            {
+              "id": "T10288",
+              "name": "Fractional Differential Equations Solutions",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2611",
+              "subfield": "Modeling and Simulation",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 55142
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Discrete mathematics",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Probability theory",
+          "openalex_topics": [
+            {
+              "id": "T13500",
+              "name": "Probability and Statistical Research",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 187032
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Numerical analysis",
+          "openalex_topics": [
+            {
+              "id": "T11245",
+              "name": "Advanced Numerical Analysis Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2206",
+              "subfield": "Computational Mechanics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 52186
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Graph theory",
+          "openalex_topics": [
+            {
+              "id": "T10374",
+              "name": "Advanced Graph Theory Research",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 100306
+            },
+            {
+              "id": "T11329",
+              "name": "Limits and Structures in Graph Theory",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2607",
+              "subfield": "Discrete Mathematics and Combinatorics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 32447
+            },
+            {
+              "id": "T11476",
+              "name": "Graph theory and applications",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2607",
+              "subfield": "Discrete Mathematics and Combinatorics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 45526
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Convex optimization",
+          "openalex_topics": [
+            {
+              "id": "T11133",
+              "name": "UAV Applications and Optimization",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2202",
+              "subfield": "Aerospace Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 30507
+            },
+            {
+              "id": "T11612",
+              "name": "Stochastic Gradient Optimization Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 24282
+            },
+            {
+              "id": "T12101",
+              "name": "Advanced Bandit Algorithms Research",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 17030
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Nonlinear optimization",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Operations research",
+          "openalex_topics": [
+            {
+              "id": "T10896",
+              "name": "Homotopy and Cohomology in Algebraic Topology",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2610",
+              "subfield": "Mathematical Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 66085
+            },
+            {
+              "id": "T11076",
+              "name": "Policing Practices and Perceptions",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3320",
+              "subfield": "Political Science and International Relations",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 247433
+            },
+            {
+              "id": "T11223",
+              "name": "Maritime Ports and Logistics",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2209",
+              "subfield": "Industrial and Manufacturing Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 148339
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Differential equations",
+          "openalex_topics": [
+            {
+              "id": "T10067",
+              "name": "Stochastic processes and financial applications",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "20",
+              "field": "Economics, Econometrics and Finance",
+              "subfield_id": "2003",
+              "subfield": "Finance",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 129852
+            },
+            {
+              "id": "T10194",
+              "name": "Nonlinear Partial Differential Equations",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2604",
+              "subfield": "Applied Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 99566
+            },
+            {
+              "id": "T10248",
+              "name": "Nonlinear Waves and Solitons",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "31",
+              "field": "Physics and Astronomy",
+              "subfield_id": "3109",
+              "subfield": "Statistical and Nonlinear Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 121856
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Combinatorics",
+          "openalex_topics": [
+            {
+              "id": "T10948",
+              "name": "Advanced Combinatorial Mathematics",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2607",
+              "subfield": "Discrete Mathematics and Combinatorics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 125618
+            },
+            {
+              "id": "T11329",
+              "name": "Limits and Structures in Graph Theory",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2607",
+              "subfield": "Discrete Mathematics and Combinatorics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 32447
+            },
+            {
+              "id": "T11567",
+              "name": "semigroups and automata theory",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 82468
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Information theory",
+          "openalex_topics": [
+            {
+              "id": "T10258",
+              "name": "Philosophy and Theoretical Science",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "12",
+              "field": "Arts and Humanities",
+              "subfield_id": "1211",
+              "subfield": "Philosophy",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 193992
+            },
+            {
+              "id": "T11024",
+              "name": "Information Systems Theories and Implementation",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "14",
+              "field": "Business, Management and Accounting",
+              "subfield_id": "1404",
+              "subfield": "Management Information Systems",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 35664
+            },
+            {
+              "id": "T12002",
+              "name": "Computability, Logic, AI Algorithms",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 35128
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Dynamical systems",
+          "openalex_topics": [
+            {
+              "id": "T10588",
+              "name": "Mathematical Dynamics and Fractals",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2610",
+              "subfield": "Mathematical Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 143407
+            },
+            {
+              "id": "T11110",
+              "name": "Stability and Controllability of Differential Equations",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 56763
+            },
+            {
+              "id": "T11261",
+              "name": "Quantum chaos and dynamical systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "31",
+              "field": "Physics and Astronomy",
+              "subfield_id": "3109",
+              "subfield": "Statistical and Nonlinear Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 26296
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Mathematical modeling",
+          "openalex_topics": [
+            {
+              "id": "T11829",
+              "name": "Mathematical Biology Tumor Growth",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2611",
+              "subfield": "Modeling and Simulation",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 27703
+            },
+            {
+              "id": "T12100",
+              "name": "Advanced Mathematical Modeling in Engineering",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2604",
+              "subfield": "Applied Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 21172
+            },
+            {
+              "id": "T13020",
+              "name": "Heat Transfer and Mathematical Modeling",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 949
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Stochastic processes",
+          "openalex_topics": [
+            {
+              "id": "T10067",
+              "name": "Stochastic processes and financial applications",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "20",
+              "field": "Economics, Econometrics and Finance",
+              "subfield_id": "2003",
+              "subfield": "Finance",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 129852
+            },
+            {
+              "id": "T11152",
+              "name": "Stochastic processes and statistical mechanics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2610",
+              "subfield": "Mathematical Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 68168
+            },
+            {
+              "id": "T13244",
+              "name": "Analysis of environmental and stochastic processes",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "23",
+              "field": "Environmental Science",
+              "subfield_id": "2308",
+              "subfield": "Management, Monitoring, Policy and Law",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 3271
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "math.AP",
+          "name": "Analysis of PDEs",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.CA",
+          "name": "Classical Analysis and ODEs",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.CO",
+          "name": "Combinatorics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.DS",
+          "name": "Dynamical Systems",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.IT",
+          "name": "Information Theory",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.NA",
+          "name": "Numerical Analysis",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.OC",
+          "name": "Optimization and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.PR",
+          "name": "Probability",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.ST",
+          "name": "Statistics Theory",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.DM",
+          "name": "Discrete Mathematics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.NA",
+          "name": "Numerical Analysis",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.SC",
+          "name": "Symbolic Computation",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "embedded_firmware",
+      "name": "Embedded Software & Firmware",
+      "aliases": [
+        "embedded systems",
+        "firmware",
+        "embedded software"
+      ],
+      "storage_quota_tb": 0.5,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 166666,
+      "batch_targets": [
+        1000,
+        7883,
+        38476,
+        76717,
+        166666
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1708",
+          "name": "Hardware and Architecture",
+          "source_url": "https://api.openalex.org/subfields/1708"
+        },
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "2208",
+          "name": "Electrical and Electronic Engineering",
+          "source_url": "https://api.openalex.org/subfields/2208"
+        },
+        {
+          "id": "2204",
+          "name": "Biomedical Engineering",
+          "source_url": "https://api.openalex.org/subfields/2204"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Embedded C and C++",
+          "openalex_topics": [
+            {
+              "id": "T10904",
+              "name": "Embedded Systems Design Techniques",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 106992
+            },
+            {
+              "id": "T10933",
+              "name": "Real-Time Systems Scheduling",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 55483
+            },
+            {
+              "id": "T11424",
+              "name": "Security and Verification in Computing",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 59603
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Microcontrollers",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Microprocessors",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Firmware engineering",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Real-time operating systems",
+          "openalex_topics": [
+            {
+              "id": "T10933",
+              "name": "Real-Time Systems Scheduling",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 55483
+            },
+            {
+              "id": "T13734",
+              "name": "Advanced Computational Techniques and Applications",
+              "match_score": 0.708,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 18795
+            },
+            {
+              "id": "T12810",
+              "name": "Real-time simulation and control systems",
+              "match_score": 0.68,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 16285
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Embedded Linux",
+          "openalex_topics": [
+            {
+              "id": "T12941",
+              "name": "Embedded Systems and FPGA Design",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 81343
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Device drivers",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "FPGA programming",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "System-on-chip architectures",
+          "openalex_topics": [
+            {
+              "id": "T10904",
+              "name": "Embedded Systems Design Techniques",
+              "match_score": 0.75,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 106992
+            },
+            {
+              "id": "T11032",
+              "name": "VLSI and Analog Circuit Testing",
+              "match_score": 0.708,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 54167
+            },
+            {
+              "id": "T12122",
+              "name": "Physical Unclonable Functions (PUFs) and Hardware Security",
+              "match_score": 0.708,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 19093
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Hardware acceleration",
+          "openalex_topics": [
+            {
+              "id": "T10904",
+              "name": "Embedded Systems Design Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 106992
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "ARM and RISC-V",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Communication protocols",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Sensor integration",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Embedded security",
+          "openalex_topics": [
+            {
+              "id": "T11424",
+              "name": "Security and Verification in Computing",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1708",
+              "subfield": "Hardware and Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 59603
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Low-power computing",
+          "openalex_topics": [
+            {
+              "id": "T10363",
+              "name": "Low-power high-performance VLSI design",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 78088
+            },
+            {
+              "id": "T11566",
+              "name": "Laser Applications in Dentistry and Medicine",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2204",
+              "subfield": "Biomedical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 48626
+            },
+            {
+              "id": "T10187",
+              "name": "Radio Frequency Integrated Circuit Design",
+              "match_score": 0.592,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2208",
+              "subfield": "Electrical and Electronic Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 90553
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.AR",
+          "name": "Hardware Architecture",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.OS",
+          "name": "Operating Systems",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.PF",
+          "name": "Performance",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.DC",
+          "name": "Distributed, Parallel, and Cluster Computing",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.SY",
+          "name": "Systems and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "eess.SY",
+          "name": "Systems and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CR",
+          "name": "Cryptography and Security",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "psychology_neuroscience",
+      "name": "Psychology & Computational Neuroscience",
+      "aliases": [
+        "psychology",
+        "neuroscience",
+        "computational neuroscience"
+      ],
+      "storage_quota_tb": 0.5,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 166666,
+      "batch_targets": [
+        1000,
+        7883,
+        38476,
+        76717,
+        166666
+      ],
+      "openalex_fields": [
+        {
+          "id": "28",
+          "name": "Neuroscience",
+          "source_url": "https://api.openalex.org/fields/28"
+        },
+        {
+          "id": "32",
+          "name": "Psychology",
+          "source_url": "https://api.openalex.org/fields/32"
+        },
+        {
+          "id": "18",
+          "name": "Decision Sciences",
+          "source_url": "https://api.openalex.org/fields/18"
+        },
+        {
+          "id": "27",
+          "name": "Medicine",
+          "source_url": "https://api.openalex.org/fields/27"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "31",
+          "name": "Physics and Astronomy",
+          "source_url": "https://api.openalex.org/fields/31"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "2805",
+          "name": "Cognitive Neuroscience",
+          "source_url": "https://api.openalex.org/subfields/2805"
+        },
+        {
+          "id": "3204",
+          "name": "Developmental and Educational Psychology",
+          "source_url": "https://api.openalex.org/subfields/3204"
+        },
+        {
+          "id": "1803",
+          "name": "Management Science and Operations Research",
+          "source_url": "https://api.openalex.org/subfields/1803"
+        },
+        {
+          "id": "3205",
+          "name": "Experimental and Cognitive Psychology",
+          "source_url": "https://api.openalex.org/subfields/3205"
+        },
+        {
+          "id": "2707",
+          "name": "Complementary and alternative medicine",
+          "source_url": "https://api.openalex.org/subfields/2707"
+        },
+        {
+          "id": "2739",
+          "name": "Public Health, Environmental and Occupational Health",
+          "source_url": "https://api.openalex.org/subfields/2739"
+        },
+        {
+          "id": "3320",
+          "name": "Political Science and International Relations",
+          "source_url": "https://api.openalex.org/subfields/3320"
+        },
+        {
+          "id": "2806",
+          "name": "Developmental Neuroscience",
+          "source_url": "https://api.openalex.org/subfields/2806"
+        },
+        {
+          "id": "3312",
+          "name": "Sociology and Political Science",
+          "source_url": "https://api.openalex.org/subfields/3312"
+        },
+        {
+          "id": "3207",
+          "name": "Social Psychology",
+          "source_url": "https://api.openalex.org/subfields/3207"
+        },
+        {
+          "id": "3200",
+          "name": "General Psychology",
+          "source_url": "https://api.openalex.org/subfields/3200"
+        },
+        {
+          "id": "3203",
+          "name": "Clinical Psychology",
+          "source_url": "https://api.openalex.org/subfields/3203"
+        },
+        {
+          "id": "3107",
+          "name": "Atomic and Molecular Physics, and Optics",
+          "source_url": "https://api.openalex.org/subfields/3107"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Computational neuroscience",
+          "openalex_topics": [
+            {
+              "id": "T10581",
+              "name": "Neural dynamics and brain function",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "28",
+              "field": "Neuroscience",
+              "subfield_id": "2805",
+              "subfield": "Cognitive Neuroscience",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 97857
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Cognitive psychology",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Cognitive neuroscience",
+          "openalex_topics": [
+            {
+              "id": "T13106",
+              "name": "Neuroscience, Education and Cognitive Function",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "28",
+              "field": "Neuroscience",
+              "subfield_id": "2805",
+              "subfield": "Cognitive Neuroscience",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 22093
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Developmental psychology",
+          "openalex_topics": [
+            {
+              "id": "T12993",
+              "name": "Psychology of Development and Education",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3204",
+              "subfield": "Developmental and Educational Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 78605
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Quantitative psychology",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Psychometrics",
+          "openalex_topics": [
+            {
+              "id": "T10467",
+              "name": "Psychometric Methodologies and Testing",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 171329
+            },
+            {
+              "id": "T10853",
+              "name": "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3205",
+              "subfield": "Experimental and Cognitive Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 130055
+            },
+            {
+              "id": "T13283",
+              "name": "Mental Health Research Topics",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3205",
+              "subfield": "Experimental and Cognitive Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 12848
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Behavioral modeling",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Learning and memory",
+          "openalex_topics": [
+            {
+              "id": "T12891",
+              "name": "Medicinal Plants and Neuroprotection",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "27",
+              "field": "Medicine",
+              "subfield_id": "2707",
+              "subfield": "Complementary and alternative medicine",
+              "domain_id": "4",
+              "domain": "Health Sciences",
+              "works_count": 16579
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Decision-making",
+          "openalex_topics": [
+            {
+              "id": "T10050",
+              "name": "Multi-Criteria Decision Making",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1803",
+              "subfield": "Management Science and Operations Research",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 188465
+            },
+            {
+              "id": "T10177",
+              "name": "Palliative Care and End-of-Life Issues",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "27",
+              "field": "Medicine",
+              "subfield_id": "2739",
+              "subfield": "Public Health, Environmental and Occupational Health",
+              "domain_id": "4",
+              "domain": "Health Sciences",
+              "works_count": 209575
+            },
+            {
+              "id": "T10289",
+              "name": "European Union Policy and Governance",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3320",
+              "subfield": "Political Science and International Relations",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 220474
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Neuroplasticity",
+          "openalex_topics": [
+            {
+              "id": "T10608",
+              "name": "Neurogenesis and neuroplasticity mechanisms",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "28",
+              "field": "Neuroscience",
+              "subfield_id": "2806",
+              "subfield": "Developmental Neuroscience",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 88585
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Social psychology",
+          "openalex_topics": [
+            {
+              "id": "T10314",
+              "name": "Social and Intergroup Psychology",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3312",
+              "subfield": "Sociology and Political Science",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 131919
+            },
+            {
+              "id": "T12313",
+              "name": "Emotions and Moral Behavior",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3207",
+              "subfield": "Social Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 34305
+            },
+            {
+              "id": "T12430",
+              "name": "Academic and Historical Perspectives in Psychology",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3200",
+              "subfield": "General Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 115721
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Clinical psychology",
+          "openalex_topics": [
+            {
+              "id": "T11295",
+              "name": "Counseling Practices and Supervision",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3203",
+              "subfield": "Clinical Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 104320
+            },
+            {
+              "id": "T12844",
+              "name": "Psychology and Mental Health",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3203",
+              "subfield": "Clinical Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 83698
+            },
+            {
+              "id": "T13284",
+              "name": "Psychology Research and Bibliometrics",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3205",
+              "subfield": "Experimental and Cognitive Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 25260
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Experimental psychology",
+          "openalex_topics": [
+            {
+              "id": "T12430",
+              "name": "Academic and Historical Perspectives in Psychology",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3200",
+              "subfield": "General Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 115721
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Neural information processing",
+          "openalex_topics": [
+            {
+              "id": "T10020",
+              "name": "Quantum Information and Cryptography",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "31",
+              "field": "Physics and Astronomy",
+              "subfield_id": "3107",
+              "subfield": "Atomic and Molecular Physics, and Optics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 135334
+            },
+            {
+              "id": "T13523",
+              "name": "Mathematics, Computing, and Information Processing",
+              "match_score": 0.592,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1703",
+              "subfield": "Computational Theory and Mathematics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 6179
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computational psychiatry",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "q-bio.NC",
+          "name": "Neurons and Cognition",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "q-bio.QM",
+          "name": "Quantitative Methods",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "q-bio.PE",
+          "name": "Populations and Evolution",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "q-bio.OT",
+          "name": "Other Quantitative Biology",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.AP",
+          "name": "Applications",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "stat.ME",
+          "name": "Methodology",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CY",
+          "name": "Computers and Society",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "arXiv has no dedicated psychology subject class; listed categories cover computational neuroscience and quantitative methods only."
+    },
+    {
+      "id": "robotics_autonomy",
+      "name": "Robotics & Autonomous Systems",
+      "aliases": [
+        "robotics",
+        "autonomous systems",
+        "robotics and automation"
+      ],
+      "storage_quota_tb": 0.5,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 166666,
+      "batch_targets": [
+        1000,
+        7883,
+        38476,
+        76717,
+        166666
+      ],
+      "openalex_fields": [
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "32",
+          "name": "Psychology",
+          "source_url": "https://api.openalex.org/fields/32"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "2207",
+          "name": "Control and Systems Engineering",
+          "source_url": "https://api.openalex.org/subfields/2207"
+        },
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "2214",
+          "name": "Media Technology",
+          "source_url": "https://api.openalex.org/subfields/2214"
+        },
+        {
+          "id": "2212",
+          "name": "Ocean Engineering",
+          "source_url": "https://api.openalex.org/subfields/2212"
+        },
+        {
+          "id": "3313",
+          "name": "Transportation",
+          "source_url": "https://api.openalex.org/subfields/3313"
+        },
+        {
+          "id": "3207",
+          "name": "Social Psychology",
+          "source_url": "https://api.openalex.org/subfields/3207"
+        },
+        {
+          "id": "2210",
+          "name": "Mechanical Engineering",
+          "source_url": "https://api.openalex.org/subfields/2210"
+        },
+        {
+          "id": "3307",
+          "name": "Human Factors and Ergonomics",
+          "source_url": "https://api.openalex.org/subfields/3307"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Robotic kinematics",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Robotic dynamics",
+          "openalex_topics": [
+            {
+              "id": "T10571",
+              "name": "Robotic Mechanisms and Dynamics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 130760
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Control systems",
+          "openalex_topics": [
+            {
+              "id": "T10040",
+              "name": "Adaptive Control of Nonlinear Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 81864
+            },
+            {
+              "id": "T10046",
+              "name": "Stability and Control of Uncertain Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 119225
+            },
+            {
+              "id": "T10249",
+              "name": "Distributed Control Multi-Agent Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 69605
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "ROS and ROS 2",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "SLAM",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Motion planning",
+          "openalex_topics": [
+            {
+              "id": "T10586",
+              "name": "Robotic Path Planning Algorithms",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 74271
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Autonomous navigation",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Sensor fusion",
+          "openalex_topics": [
+            {
+              "id": "T10711",
+              "name": "Target Tracking and Data Fusion in Sensor Networks",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 67752
+            },
+            {
+              "id": "T11659",
+              "name": "Advanced Image Fusion Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2214",
+              "subfield": "Media Technology",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 28342
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Robotic perception",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Robotic manipulation",
+          "openalex_topics": [
+            {
+              "id": "T10653",
+              "name": "Robot Manipulation and Learning",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 72941
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Industrial robotics",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Autonomous vehicles",
+          "openalex_topics": [
+            {
+              "id": "T11192",
+              "name": "Underwater Vehicles and Communication Systems",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2212",
+              "subfield": "Ocean Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 71852
+            },
+            {
+              "id": "T11942",
+              "name": "Transportation and Mobility Innovations",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3313",
+              "subfield": "Transportation",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 38639
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Humanoid robots",
+          "openalex_topics": [
+            {
+              "id": "T10709",
+              "name": "Social Robot Interaction and HRI",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3207",
+              "subfield": "Social Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 67147
+            },
+            {
+              "id": "T10879",
+              "name": "Robotic Locomotion and Control",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 53142
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Robotics simulation",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Swarm robotics",
+          "openalex_topics": [
+            {
+              "id": "T12784",
+              "name": "Modular Robots and Swarm Intelligence",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 15916
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Human-robot interaction",
+          "openalex_topics": [
+            {
+              "id": "T10653",
+              "name": "Robot Manipulation and Learning",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2207",
+              "subfield": "Control and Systems Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 72941
+            },
+            {
+              "id": "T10709",
+              "name": "Social Robot Interaction and HRI",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "32",
+              "field": "Psychology",
+              "subfield_id": "3207",
+              "subfield": "Social Psychology",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 67147
+            },
+            {
+              "id": "T10525",
+              "name": "Human-Automation Interaction and Safety",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3307",
+              "subfield": "Human Factors and Ergonomics",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 102500
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.RO",
+          "name": "Robotics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.SY",
+          "name": "Systems and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "eess.SY",
+          "name": "Systems and Control",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.AI",
+          "name": "Artificial Intelligence",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.CV",
+          "name": "Computer Vision and Pattern Recognition",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cs.MA",
+          "name": "Multiagent Systems",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "eess.IV",
+          "name": "Image and Video Processing",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "mechanical_cad",
+      "name": "Mechanical Engineering & CAD",
+      "aliases": [
+        "mechanical engineering",
+        "computer aided design",
+        "cad"
+      ],
+      "storage_quota_tb": 0.25,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 83333,
+      "batch_targets": [
+        1000,
+        4442,
+        19738,
+        38858,
+        83333
+      ],
+      "openalex_fields": [
+        {
+          "id": "30",
+          "name": "Pharmacology, Toxicology and Pharmaceutics",
+          "source_url": "https://api.openalex.org/fields/30"
+        },
+        {
+          "id": "22",
+          "name": "Engineering",
+          "source_url": "https://api.openalex.org/fields/22"
+        },
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "16",
+          "name": "Chemistry",
+          "source_url": "https://api.openalex.org/fields/16"
+        },
+        {
+          "id": "15",
+          "name": "Chemical Engineering",
+          "source_url": "https://api.openalex.org/fields/15"
+        },
+        {
+          "id": "27",
+          "name": "Medicine",
+          "source_url": "https://api.openalex.org/fields/27"
+        },
+        {
+          "id": "23",
+          "name": "Environmental Science",
+          "source_url": "https://api.openalex.org/fields/23"
+        },
+        {
+          "id": "31",
+          "name": "Physics and Astronomy",
+          "source_url": "https://api.openalex.org/fields/31"
+        },
+        {
+          "id": "25",
+          "name": "Materials Science",
+          "source_url": "https://api.openalex.org/fields/25"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "3002",
+          "name": "Drug Discovery",
+          "source_url": "https://api.openalex.org/subfields/3002"
+        },
+        {
+          "id": "2206",
+          "name": "Computational Mechanics",
+          "source_url": "https://api.openalex.org/subfields/2206"
+        },
+        {
+          "id": "2216",
+          "name": "Architecture",
+          "source_url": "https://api.openalex.org/subfields/2216"
+        },
+        {
+          "id": "2209",
+          "name": "Industrial and Manufacturing Engineering",
+          "source_url": "https://api.openalex.org/subfields/2209"
+        },
+        {
+          "id": "1702",
+          "name": "Artificial Intelligence",
+          "source_url": "https://api.openalex.org/subfields/1702"
+        },
+        {
+          "id": "3304",
+          "name": "Education",
+          "source_url": "https://api.openalex.org/subfields/3304"
+        },
+        {
+          "id": "2215",
+          "name": "Building and Construction",
+          "source_url": "https://api.openalex.org/subfields/2215"
+        },
+        {
+          "id": "1602",
+          "name": "Analytical Chemistry",
+          "source_url": "https://api.openalex.org/subfields/1602"
+        },
+        {
+          "id": "1507",
+          "name": "Fluid Flow and Transfer Processes",
+          "source_url": "https://api.openalex.org/subfields/1507"
+        },
+        {
+          "id": "2728",
+          "name": "Clinical Neurology",
+          "source_url": "https://api.openalex.org/subfields/2728"
+        },
+        {
+          "id": "2312",
+          "name": "Water Science and Technology",
+          "source_url": "https://api.openalex.org/subfields/2312"
+        },
+        {
+          "id": "3106",
+          "name": "Nuclear and High Energy Physics",
+          "source_url": "https://api.openalex.org/subfields/3106"
+        },
+        {
+          "id": "1606",
+          "name": "Physical and Theoretical Chemistry",
+          "source_url": "https://api.openalex.org/subfields/1606"
+        },
+        {
+          "id": "2210",
+          "name": "Mechanical Engineering",
+          "source_url": "https://api.openalex.org/subfields/2210"
+        },
+        {
+          "id": "2506",
+          "name": "Metals and Alloys",
+          "source_url": "https://api.openalex.org/subfields/2506"
+        },
+        {
+          "id": "2205",
+          "name": "Civil and Structural Engineering",
+          "source_url": "https://api.openalex.org/subfields/2205"
+        },
+        {
+          "id": "2204",
+          "name": "Biomedical Engineering",
+          "source_url": "https://api.openalex.org/subfields/2204"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Computer-aided design",
+          "openalex_topics": [
+            {
+              "id": "T10211",
+              "name": "Computational Drug Discovery Methods",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "30",
+              "field": "Pharmacology, Toxicology and Pharmaceutics",
+              "subfield_id": "3002",
+              "subfield": "Drug Discovery",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 200651
+            },
+            {
+              "id": "T11245",
+              "name": "Advanced Numerical Analysis Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2206",
+              "subfield": "Computational Mechanics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 52186
+            },
+            {
+              "id": "T13518",
+              "name": "Architecture and Computational Design",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2216",
+              "subfield": "Architecture",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 64044
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computer-aided manufacturing",
+          "openalex_topics": [
+            {
+              "id": "T11159",
+              "name": "Manufacturing Process and Optimization",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2209",
+              "subfield": "Industrial and Manufacturing Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 139951
+            },
+            {
+              "id": "T10862",
+              "name": "AI in cancer detection",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1702",
+              "subfield": "Artificial Intelligence",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 91493
+            },
+            {
+              "id": "T10211",
+              "name": "Computational Drug Discovery Methods",
+              "match_score": 0.592,
+              "matched_by": "topic_keyword",
+              "field_id": "30",
+              "field": "Pharmacology, Toxicology and Pharmaceutics",
+              "subfield_id": "3002",
+              "subfield": "Drug Discovery",
+              "domain_id": "1",
+              "domain": "Life Sciences",
+              "works_count": 200651
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Parametric modeling",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Mechanical design",
+          "openalex_topics": [
+            {
+              "id": "T13682",
+              "name": "Engineering Education and Pedagogy",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3304",
+              "subfield": "Education",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 92005
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Finite element analysis",
+          "openalex_topics": [
+            {
+              "id": "T10479",
+              "name": "Structural Behavior of Reinforced Concrete",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2215",
+              "subfield": "Building and Construction",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 182865
+            },
+            {
+              "id": "T10180",
+              "name": "Analytical chemistry methods development",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "16",
+              "field": "Chemistry",
+              "subfield_id": "1602",
+              "subfield": "Analytical Chemistry",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 306983
+            },
+            {
+              "id": "T10339",
+              "name": "Advanced Numerical Methods in Computational Mathematics",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2206",
+              "subfield": "Computational Mechanics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 143413
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Computational fluid dynamics",
+          "openalex_topics": [
+            {
+              "id": "T10173",
+              "name": "Computational Fluid Dynamics and Aerodynamics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2206",
+              "subfield": "Computational Mechanics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 210560
+            },
+            {
+              "id": "T10864",
+              "name": "Fluid Dynamics and Mixing",
+              "match_score": 0.62,
+              "matched_by": "topic_name",
+              "field_id": "15",
+              "field": "Chemical Engineering",
+              "subfield_id": "1507",
+              "subfield": "Fluid Flow and Transfer Processes",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 68284
+            },
+            {
+              "id": "T11406",
+              "name": "Cerebrospinal fluid and hydrocephalus",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "27",
+              "field": "Medicine",
+              "subfield_id": "2728",
+              "subfield": "Clinical Neurology",
+              "domain_id": "4",
+              "domain": "Health Sciences",
+              "works_count": 57364
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Thermodynamics",
+          "openalex_topics": [
+            {
+              "id": "T10016",
+              "name": "Adsorption and biosorption for pollutant removal",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "23",
+              "field": "Environmental Science",
+              "subfield_id": "2312",
+              "subfield": "Water Science and Technology",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 235671
+            },
+            {
+              "id": "T10025",
+              "name": "Black Holes and Theoretical Physics",
+              "match_score": 0.7,
+              "matched_by": "topic_keyword",
+              "field_id": "31",
+              "field": "Physics and Astronomy",
+              "subfield_id": "3106",
+              "subfield": "Nuclear and High Energy Physics",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 177269
+            },
+            {
+              "id": "T10402",
+              "name": "Phase Equilibria and Thermodynamics",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "16",
+              "field": "Chemistry",
+              "subfield_id": "1606",
+              "subfield": "Physical and Theoretical Chemistry",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 112768
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Material science",
+          "openalex_topics": [
+            {
+              "id": "T13685",
+              "name": "Material Science and Thermodynamics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 0
+            },
+            {
+              "id": "T14184",
+              "name": "Metallurgy and Material Science",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "25",
+              "field": "Materials Science",
+              "subfield_id": "2506",
+              "subfield": "Metals and Alloys",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 13057
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Engineering mechanics",
+          "openalex_topics": [
+            {
+              "id": "T10233",
+              "name": "Geotechnical Engineering and Soil Mechanics",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2205",
+              "subfield": "Civil and Structural Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 202381
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Additive manufacturing",
+          "openalex_topics": [
+            {
+              "id": "T10705",
+              "name": "Additive Manufacturing Materials and Processes",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 78720
+            },
+            {
+              "id": "T10783",
+              "name": "Additive Manufacturing and 3D Printing Technologies",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2209",
+              "subfield": "Industrial and Manufacturing Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 100515
+            },
+            {
+              "id": "T12190",
+              "name": "Innovations in Concrete and Construction Materials",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2215",
+              "subfield": "Building and Construction",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 13364
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "3D printing",
+          "openalex_topics": [
+            {
+              "id": "T10783",
+              "name": "Additive Manufacturing and 3D Printing Technologies",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2209",
+              "subfield": "Industrial and Manufacturing Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 100515
+            },
+            {
+              "id": "T11190",
+              "name": "3D Printing in Biomedical Research",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2204",
+              "subfield": "Biomedical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 39163
+            },
+            {
+              "id": "T12190",
+              "name": "Innovations in Concrete and Construction Materials",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2215",
+              "subfield": "Building and Construction",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 13364
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Machine elements",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Mechanical simulation",
+          "openalex_topics": [
+            {
+              "id": "T13213",
+              "name": "Mechanical Failure Analysis and Simulation",
+              "match_score": 0.95,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 33612
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Engineering tolerances",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Mechatronics",
+          "openalex_topics": [
+            {
+              "id": "T13827",
+              "name": "Mechatronics Education and Applications",
+              "match_score": 0.7,
+              "matched_by": "topic_name",
+              "field_id": "22",
+              "field": "Engineering",
+              "subfield_id": "2210",
+              "subfield": "Mechanical Engineering",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 9648
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [
+        {
+          "id": "cs.CE",
+          "name": "Computational Engineering, Finance, and Science",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "physics.app-ph",
+          "name": "Applied Physics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "physics.comp-ph",
+          "name": "Computational Physics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "physics.flu-dyn",
+          "name": "Fluid Dynamics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "physics.class-ph",
+          "name": "Classical Physics",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "cond-mat.mtrl-sci",
+          "name": "Materials Science",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        },
+        {
+          "id": "math.NA",
+          "name": "Numerical Analysis",
+          "source_url": "https://arxiv.org/category_taxonomy"
+        }
+      ],
+      "source_notes": "OpenAlex mappings use retrieved topic identifiers with local lexical name/keyword matching evidence; arXiv identifiers are verified against the official taxonomy page and curated at category level."
+    },
+    {
+      "id": "technical_books",
+      "name": "Technical Books & Documentation",
+      "aliases": [
+        "technical book",
+        "documentation",
+        "textbook"
+      ],
+      "storage_quota_tb": 0.25,
+      "pilot_target_publications": 1000,
+      "final_target_publications": 12500,
+      "batch_targets": [
+        1000,
+        1516,
+        3810,
+        6678,
+        12500
+      ],
+      "openalex_fields": [
+        {
+          "id": "17",
+          "name": "Computer Science",
+          "source_url": "https://api.openalex.org/fields/17"
+        },
+        {
+          "id": "18",
+          "name": "Decision Sciences",
+          "source_url": "https://api.openalex.org/fields/18"
+        },
+        {
+          "id": "33",
+          "name": "Social Sciences",
+          "source_url": "https://api.openalex.org/fields/33"
+        },
+        {
+          "id": "12",
+          "name": "Arts and Humanities",
+          "source_url": "https://api.openalex.org/fields/12"
+        },
+        {
+          "id": "26",
+          "name": "Mathematics",
+          "source_url": "https://api.openalex.org/fields/26"
+        }
+      ],
+      "openalex_subfields": [
+        {
+          "id": "1706",
+          "name": "Computer Science Applications",
+          "source_url": "https://api.openalex.org/subfields/1706"
+        },
+        {
+          "id": "1710",
+          "name": "Information Systems",
+          "source_url": "https://api.openalex.org/subfields/1710"
+        },
+        {
+          "id": "1802",
+          "name": "Information Systems and Management",
+          "source_url": "https://api.openalex.org/subfields/1802"
+        },
+        {
+          "id": "3304",
+          "name": "Education",
+          "source_url": "https://api.openalex.org/subfields/3304"
+        },
+        {
+          "id": "1203",
+          "name": "Language and Linguistics",
+          "source_url": "https://api.openalex.org/subfields/1203"
+        },
+        {
+          "id": "2613",
+          "name": "Statistics and Probability",
+          "source_url": "https://api.openalex.org/subfields/2613"
+        },
+        {
+          "id": "3313",
+          "name": "Transportation",
+          "source_url": "https://api.openalex.org/subfields/3313"
+        },
+        {
+          "id": "1704",
+          "name": "Computer Graphics and Computer-Aided Design",
+          "source_url": "https://api.openalex.org/subfields/1704"
+        }
+      ],
+      "subtopics": [
+        {
+          "name": "Computer science textbooks",
+          "openalex_topics": [
+            {
+              "id": "T10533",
+              "name": "Teaching and Learning Programming",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1706",
+              "subfield": "Computer Science Applications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 170515
+            },
+            {
+              "id": "T12797",
+              "name": "History of Computing Technologies",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1706",
+              "subfield": "Computer Science Applications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 67374
+            },
+            {
+              "id": "T13034",
+              "name": "Information Systems Education and Curriculum Development",
+              "match_score": 0.62,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 39288
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software engineering textbooks",
+          "openalex_topics": [
+            {
+              "id": "T10260",
+              "name": "Software Engineering Research",
+              "match_score": 0.667,
+              "matched_by": "topic_name",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 115504
+            },
+            {
+              "id": "T10430",
+              "name": "Software Engineering Techniques and Practices",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1710",
+              "subfield": "Information Systems",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 195185
+            },
+            {
+              "id": "T11986",
+              "name": "Scientific Computing and Data Management",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "18",
+              "field": "Decision Sciences",
+              "subfield_id": "1802",
+              "subfield": "Information Systems and Management",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 64594
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Programming references",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Statistical textbooks",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Mathematics textbooks",
+          "openalex_topics": [
+            {
+              "id": "T10130",
+              "name": "Mathematics Education and Teaching Techniques",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3304",
+              "subfield": "Education",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 362346
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Engineering textbooks",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Hardware reference manuals",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Technical specifications",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Programming language documentation",
+          "openalex_topics": [
+            {
+              "id": "T10533",
+              "name": "Teaching and Learning Programming",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1706",
+              "subfield": "Computer Science Applications",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 170515
+            },
+            {
+              "id": "T13260",
+              "name": "Linguistics and Language Studies",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "12",
+              "field": "Arts and Humanities",
+              "subfield_id": "1203",
+              "subfield": "Language and Linguistics",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 215015
+            },
+            {
+              "id": "T13398",
+              "name": "Data Analysis with R",
+              "match_score": 0.667,
+              "matched_by": "topic_keyword",
+              "field_id": "26",
+              "field": "Mathematics",
+              "subfield_id": "2613",
+              "subfield": "Statistics and Probability",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 32790
+            }
+          ],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Software framework documentation",
+          "openalex_topics": [],
+          "arxiv_categories": []
+        },
+        {
+          "name": "Technical standards",
+          "openalex_topics": [
+            {
+              "id": "T13154",
+              "name": "Legal and Regulatory Analysis",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "33",
+              "field": "Social Sciences",
+              "subfield_id": "3313",
+              "subfield": "Transportation",
+              "domain_id": "2",
+              "domain": "Social Sciences",
+              "works_count": 19028
+            },
+            {
+              "id": "T13267",
+              "name": "Advanced Theoretical and Applied Studies in Material Sciences and Geometry",
+              "match_score": 0.95,
+              "matched_by": "topic_keyword",
+              "field_id": "17",
+              "field": "Computer Science",
+              "subfield_id": "1704",
+              "subfield": "Computer Graphics and Computer-Aided Design",
+              "domain_id": "3",
+              "domain": "Physical Sciences",
+              "works_count": 17017
+            }
+          ],
+          "arxiv_categories": []
+        }
+      ],
+      "arxiv_categories": [],
+      "source_notes": "OpenAlex academic topics and arXiv research classifications are only partial discovery aids; book records require ISBN/edition and catalog metadata. arXiv is not a technical-book catalog."
+    }
+  ]
+}

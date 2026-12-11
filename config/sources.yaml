@@ -1,0 +1,35 @@
+sources:
+  openalex:
+    url: https://api.openalex.org/works
+    base_url: https://api.openalex.org
+    rate_per_second: 2
+    page_size: 200
+    mailto_env: OPENALEX_MAILTO
+  semantic_scholar:
+    url: https://api.semanticscholar.org/graph/v1/paper/search
+    base_url: https://api.semanticscholar.org/graph/v1
+    rate_per_second: 0.5
+    api_key_env: SEMANTIC_SCHOLAR_API_KEY
+  arxiv:
+    url: https://export.arxiv.org/api/query
+    base_url: https://export.arxiv.org/api/query
+    rate_per_second: 0.3
+  dblp:
+    url: https://dblp.org/search/publ/api
+    base_url: https://dblp.org/search
+    rate_per_second: 0.5
+  crossref:
+    url: https://api.crossref.org/works
+    base_url: https://api.crossref.org
+    rate_per_second: 2
+    mailto_env: CROSSREF_MAILTO
+  pubmed:
+    search_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi
+    summary_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi
+    base_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils
+    rate_per_second: 2
+  unpaywall:
+    url: https://api.unpaywall.org/v2
+    base_url: https://api.unpaywall.org/v2
+    rate_per_second: 1
+    email_env: UNPAYWALL_EMAIL

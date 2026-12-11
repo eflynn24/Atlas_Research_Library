@@ -1,0 +1,45 @@
+disciplines:
+  - id: cs_software
+    name: Computer Science & Software Engineering
+    quota_tb: 1.25
+    aliases: [computer science, software engineering, informatics]
+  - id: ai_ml
+    name: Artificial Intelligence & Machine Learning
+    quota_tb: 1.00
+    aliases: [artificial intelligence, machine learning, deep learning]
+  - id: systems_networking_security
+    name: Systems, Networking & Cybersecurity
+    quota_tb: 1.00
+    aliases: [computer networks, networking, cybersecurity, security, operating systems]
+  - id: statistics_data_science
+    name: Statistics & Data Science
+    quota_tb: 0.75
+    aliases: [statistics, data science, data mining]
+  - id: mathematics_optimization
+    name: Mathematics & Optimization
+    quota_tb: 0.75
+    aliases: [mathematics, optimization, operations research]
+  - id: embedded_firmware
+    name: Embedded Software & Firmware
+    quota_tb: 0.50
+    aliases: [embedded systems, firmware, embedded software]
+  - id: psychology_neuroscience
+    name: Psychology & Computational Neuroscience
+    quota_tb: 0.50
+    aliases: [psychology, neuroscience, computational neuroscience]
+  - id: robotics_autonomy
+    name: Robotics & Autonomous Systems
+    quota_tb: 0.50
+    aliases: [robotics, autonomous systems, robotics and automation]
+  - id: mechanical_cad
+    name: Mechanical Engineering & CAD
+    quota_tb: 0.25
+    aliases: [mechanical engineering, computer aided design, cad]
+  - id: technical_books
+    name: Technical Books & Documentation
+    quota_tb: 0.25
+    aliases: [technical book, documentation, textbook]
+  - id: metadata_reserve
+    name: Metadata, Search Indexes & Reserve
+    quota_tb: 0.75
+    aliases: [metadata, search indexes, reserve]

@@ -1,0 +1,334 @@
+{
+  "schema_version": "textbook-subject-mappings-v1",
+  "source": "Open Textbook Library",
+  "source_url": "https://open.umn.edu/opentextbooks/subjects.json",
+  "api_docs": "https://open.umn.edu/opentextbooks/api-docs/library.yml",
+  "retrieved_at": "2026-12-11T03:42:17Z",
+  "mapping_method": "Curated category-level discovery scopes based on verified Open Textbook Library subject IDs and labels; returned books are independently reclassified by their own subject metadata and topic relevance.",
+  "categories": {
+    "cs_software": [
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      },
+      {
+        "id": 23,
+        "name": "Information Systems",
+        "parent": "Computer Science",
+        "call_number": "QA76",
+        "source_count": 27,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/23"
+      },
+      {
+        "id": 59,
+        "name": "Programming Languages",
+        "parent": "Computer Science",
+        "call_number": "QA76",
+        "source_count": 26,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/59"
+      },
+      {
+        "id": 61,
+        "name": "Databases",
+        "parent": "Computer Science",
+        "call_number": null,
+        "source_count": 6,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/61"
+      }
+    ],
+    "ai_ml": [
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      }
+    ],
+    "systems_networking_security": [
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      },
+      {
+        "id": 13,
+        "name": "Engineering & Technology",
+        "parent": null,
+        "call_number": "TA145",
+        "source_count": 119,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/13"
+      },
+      {
+        "id": 54,
+        "name": "Electrical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TK1",
+        "source_count": 24,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/54"
+      },
+      {
+        "id": 61,
+        "name": "Databases",
+        "parent": "Computer Science",
+        "call_number": null,
+        "source_count": 6,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/61"
+      }
+    ],
+    "statistics_data_science": [
+      {
+        "id": 82,
+        "name": "Statistics",
+        "parent": "Mathematics",
+        "call_number": "QA273-280",
+        "source_count": 30,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/82"
+      },
+      {
+        "id": 35,
+        "name": "Applied",
+        "parent": "Mathematics",
+        "call_number": "QA37.3",
+        "source_count": 48,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/35"
+      },
+      {
+        "id": 4,
+        "name": "Economics",
+        "parent": "Social Sciences",
+        "call_number": "HB171.5",
+        "source_count": 46,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/4"
+      }
+    ],
+    "mathematics_optimization": [
+      {
+        "id": 7,
+        "name": "Mathematics",
+        "parent": null,
+        "call_number": "QA1",
+        "source_count": 177,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/7"
+      },
+      {
+        "id": 83,
+        "name": "Algebra",
+        "parent": "Mathematics",
+        "call_number": "QA150-272.5",
+        "source_count": 29,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/83"
+      },
+      {
+        "id": 84,
+        "name": "Calculus",
+        "parent": "Mathematics",
+        "call_number": "QA150-272.5",
+        "source_count": 31,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/84"
+      },
+      {
+        "id": 85,
+        "name": "Geometry and Trigonometry",
+        "parent": "Mathematics",
+        "call_number": "QA440-699",
+        "source_count": 10,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/85"
+      },
+      {
+        "id": 86,
+        "name": "Analysis",
+        "parent": "Mathematics",
+        "call_number": "QA299.6-433",
+        "source_count": 8,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/86"
+      },
+      {
+        "id": 35,
+        "name": "Applied",
+        "parent": "Mathematics",
+        "call_number": "QA37.3",
+        "source_count": 48,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/35"
+      },
+      {
+        "id": 36,
+        "name": "Pure",
+        "parent": "Mathematics",
+        "call_number": "QA37.3",
+        "source_count": 83,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/36"
+      }
+    ],
+    "embedded_firmware": [
+      {
+        "id": 54,
+        "name": "Electrical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TK1",
+        "source_count": 24,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/54"
+      },
+      {
+        "id": 13,
+        "name": "Engineering & Technology",
+        "parent": null,
+        "call_number": "TA145",
+        "source_count": 119,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/13"
+      },
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      }
+    ],
+    "psychology_neuroscience": [
+      {
+        "id": 42,
+        "name": "Psychology",
+        "parent": "Social Sciences",
+        "call_number": "BF121",
+        "source_count": 51,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/42"
+      },
+      {
+        "id": 37,
+        "name": "Biology",
+        "parent": "Natural Sciences",
+        "call_number": "QH308.2",
+        "source_count": 88,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/37"
+      }
+    ],
+    "robotics_autonomy": [
+      {
+        "id": 13,
+        "name": "Engineering & Technology",
+        "parent": null,
+        "call_number": "TA145",
+        "source_count": 119,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/13"
+      },
+      {
+        "id": 54,
+        "name": "Electrical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TK1",
+        "source_count": 24,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/54"
+      },
+      {
+        "id": 56,
+        "name": "Mechanical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TJ1-1570",
+        "source_count": 20,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/56"
+      },
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      }
+    ],
+    "mechanical_cad": [
+      {
+        "id": 13,
+        "name": "Engineering & Technology",
+        "parent": null,
+        "call_number": "TA145",
+        "source_count": 119,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/13"
+      },
+      {
+        "id": 56,
+        "name": "Mechanical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TJ1-1570",
+        "source_count": 20,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/56"
+      }
+    ],
+    "technical_books": [
+      {
+        "id": 3,
+        "name": "Computer Science",
+        "parent": null,
+        "call_number": "QA76",
+        "source_count": 137,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/3"
+      },
+      {
+        "id": 7,
+        "name": "Mathematics",
+        "parent": null,
+        "call_number": "QA1",
+        "source_count": 177,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/7"
+      },
+      {
+        "id": 13,
+        "name": "Engineering & Technology",
+        "parent": null,
+        "call_number": "TA145",
+        "source_count": 119,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/13"
+      },
+      {
+        "id": 42,
+        "name": "Psychology",
+        "parent": "Social Sciences",
+        "call_number": "BF121",
+        "source_count": 51,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/42"
+      },
+      {
+        "id": 54,
+        "name": "Electrical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TK1",
+        "source_count": 24,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/54"
+      },
+      {
+        "id": 56,
+        "name": "Mechanical Engineering",
+        "parent": "Engineering & Technology",
+        "call_number": "TJ1-1570",
+        "source_count": 20,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/56"
+      },
+      {
+        "id": 37,
+        "name": "Biology",
+        "parent": "Natural Sciences",
+        "call_number": "QH308.2",
+        "source_count": 88,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/37"
+      },
+      {
+        "id": 39,
+        "name": "Physics",
+        "parent": "Natural Sciences",
+        "call_number": "QC21.3",
+        "source_count": 47,
+        "source_url": "https://open.umn.edu/opentextbooks/subjects/39"
+      }
+    ]
+  }
+}
