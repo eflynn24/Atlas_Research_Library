@@ -2,7 +2,7 @@ services:
   research-library:
     build: .
     restart: unless-stopped
-    command: ["/bin/sh", "-c", "libgen prepare-library && libgen ui --host 0.0.0.0 --port 8765 --root /app/data"]
+    command: ["/app/scripts/docker-entrypoint.sh"]
     ports:
       - "127.0.0.1:8765:8765"
     volumes:

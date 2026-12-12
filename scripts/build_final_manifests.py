@@ -32,6 +32,8 @@ DOC_TYPES = {"standard", "technical-report", "manual", "specification"}
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
+    if not path.is_file():
+        return rows
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, 1):
@@ -132,8 +134,17 @@ def generate() -> dict[str, Any]:
             by_category[category_id].append(row)
 
     textbook_records = load_jsonl(BOOK_ROOT / "textbooks.jsonl")
+    additions_path = DATA_ROOT / "catalog" / "catalog_additions.jsonl"
+    catalog_additions = load_jsonl(additions_path) if additions_path.is_file() else []
+    addition_by_id = {str(row.get("publication_id")): row for row in catalog_additions if row.get("publication_id")}
+    textbook_records = [addition_by_id.get(str(row.get("publication_id")), row) for row in textbook_records]
     records: list[dict[str, Any]] = [*textbook_records, *article_records]
     known_ids = {str(row.get("publication_id")) for row in records if row.get("publication_id")}
+    for addition in catalog_additions:
+        publication_id = str(addition.get("publication_id") or "")
+        if publication_id and publication_id not in known_ids:
+            records.append(addition)
+            known_ids.add(publication_id)
     selected_ids = set(known_ids)
     candidate_sources = [
         (ARTICLE_ROOT / "discovery_candidates.jsonl", "article"),
@@ -208,8 +219,8 @@ def generate() -> dict[str, Any]:
     write_json_array(OUTPUT / "reference_books.json", books)
     write_jsonl(OUTPUT / "other_research.jsonl", [row for row in master if row.get("resource_type") == "other_research"])
     write_jsonl(OUTPUT / "book_chapters.jsonl", [row for row in master if row.get("resource_type") == "book_chapter"])
-    write_json(OUTPUT / "priority_textbooks.json", read_json(BOOK_ROOT / "priority_textbooks.json"))
-    write_json(OUTPUT / "textbook_editions.json", read_json(BOOK_ROOT / "textbook_editions.json"))
+    write_json(OUTPUT / "priority_textbooks.json", read_json(BOOK_ROOT / "priority_textbooks.json") if (BOOK_ROOT / "priority_textbooks.json").is_file() else [])
+    write_json(OUTPUT / "textbook_editions.json", read_json(BOOK_ROOT / "textbook_editions.json") if (BOOK_ROOT / "textbook_editions.json").is_file() else [])
 
     category_counts: dict[str, dict[str, int]] = {}
     for category in taxonomy["categories"]:
@@ -313,7 +324,10 @@ def generate() -> dict[str, Any]:
     write_json(OUTPUT / "manifest_metadata.json", {
         "manifest_version": "final_v1",
         "generated_at": selection_summary["generated_at"],
-        "snapshot_dates": {"openalex_pilot": read_json(ARTICLE_ROOT / "summary.json").get("snapshot_date"), "textbooks": read_json(BOOK_ROOT / "summary.json").get("generated_at")},
+        "snapshot_dates": {
+            "openalex_pilot": (read_json(ARTICLE_ROOT / "summary.json") or {}).get("snapshot_date") if (ARTICLE_ROOT / "summary.json").is_file() else None,
+            "textbooks": (read_json(BOOK_ROOT / "summary.json") or {}).get("generated_at") if (BOOK_ROOT / "summary.json").is_file() else None,
+        },
         "master_selected_count": len(master),
         "master_jsonl": "master_catalog.jsonl",
         "full_text_downloads": 0,

@@ -2,6 +2,18 @@
 
 Atlas is a local, metadata-first digital library. It provides the discovery and navigation experience of a large textbook and research collection without storing the books or papers themselves. The first populated pilot is built from real OpenAlex, Open Textbook Library and Open Library metadata snapshots. No PDF, EPUB or other full-text document is downloaded.
 
+## Quick start with Docker
+
+Install Docker Desktop (or Docker Engine with the Compose v2 plugin), clone this repository, and run:
+
+```bash
+./start.sh
+```
+
+The launcher builds and starts the app, waits for the backend health check, and opens your browser. You can also [open the Textbook Library UI](http://127.0.0.1:8765) after startup. To stop it, run `docker compose down` from the repository folder. Docker keeps your catalog and selection files in the local `data/` folder.
+
+A clean checkout starts with the five verified pilot textbooks and 20 additional programming-book metadata records. If a prepared catalog already exists in `data/`, the launcher uses it as-is. If the complete source snapshots are present but the catalog has not been built yet, the container prepares the full catalog on first launch. The seed collection contains metadata and remote cover URLs only; it does not contain book files or downloaded cover images.
+
 ## Start locally
 
 The repository contains the application and configuration. Runtime source snapshots, generated manifests, query indexes, and selection checkpoints live under `data/` and are intentionally excluded from version control; provide or collect those metadata inputs before preparing a populated catalog.
@@ -52,15 +64,15 @@ The selected catalog is under `data/manifests/final_v1/`:
 
 The resolved taxonomy and per-category progressive targets are in `config/taxonomy.json`. Source-subject mappings for textbook discovery are recorded in `config/textbook_taxonomy.json`; these are curated discovery scopes using verified source IDs, not claims that two taxonomies are formally equivalent. Ranking weights, quotas and source settings remain editable in `config/`. API credentials belong in environment variables listed in `.env.example`; do not put credentials in configuration files or manifests.
 
-## Docker
+## Docker details
 
-With the metadata snapshots in the `data/` volume:
+`start.sh` wraps these Docker Compose commands and opens the UI once its health endpoint responds:
 
 ```bash
 docker compose up --build
 ```
 
-The container prepares the local manifests/catalog and starts the UI at <http://127.0.0.1:8765>. Data and configuration are mounted as persistent volumes; no document acquisition is started.
+The container starts the UI at [http://127.0.0.1:8765](http://127.0.0.1:8765). Data and configuration are mounted as persistent volumes; no document acquisition is started. The launcher requires `docker`, Docker Compose v2, and `curl`.
 
 ## Pipeline commands
 

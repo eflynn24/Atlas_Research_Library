@@ -250,6 +250,8 @@ def generate_catalog() -> dict[str, Any]:
     taxonomy = json.loads((ROOT / "config" / "taxonomy.json").read_text(encoding="utf-8"))
     category_names = {item["id"]: item["name"] for item in taxonomy["categories"]}
     overrides = load_overrides()
+    additions_path = CATALOG_DIR / "catalog_additions.jsonl"
+    additions = {str(row.get("publication_id")): row for row in iter_jsonl(additions_path) if row.get("publication_id")}
     source_paths = [MANIFEST_ROOT / "master_catalog.jsonl", ARTICLE_ROOT / "discovery_candidates.jsonl", TEXTBOOK_ROOT / "discovery_candidates.jsonl"]
     catalog_temp = CATALOG_JSONL_PATH.with_suffix(".jsonl.tmp")
     index_temp = DUCKDB_PATH.with_suffix(".duckdb.tmp")
@@ -274,7 +276,8 @@ def generate_catalog() -> dict[str, Any]:
             for source_path in source_paths:
                 for original in iter_jsonl(source_path):
                     input_count += 1
-                    record = apply_overrides(original, overrides)
+                    record = additions.get(str(original.get("publication_id")), original)
+                    record = apply_overrides(record, overrides)
                     publication_id = str(record.get("publication_id") or "")
                     if not publication_id:
                         continue
@@ -297,6 +300,25 @@ def generate_catalog() -> dict[str, Any]:
                         insert_index_batch(connection, batch, first=not initialized)
                         initialized = True
                         batch.clear()
+            # Imported live-discovery records have no upstream snapshot row. Keep them
+            # in their own small JSONL overlay and append them after source manifests.
+            for publication_id, original in additions.items():
+                if seen.execute("INSERT OR IGNORE INTO seen VALUES (?)", [publication_id]).rowcount == 0:
+                    continue
+                input_count += 1
+                record = apply_overrides(original, overrides)
+                line = json.dumps(record, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
+                record_offset = output.tell()
+                output.write(line)
+                batch.append(make_catalog_row(record, category_names, record_offset))
+                unique_count += 1
+                selected_count += int(batch[-1]["is_selected"])
+                counts_by_type[batch[-1]["resource_type"]] += 1
+                counts_by_category[batch[-1]["category"] or "unclassified"] += 1
+                if len(batch) >= BATCH_SIZE:
+                    insert_index_batch(connection, batch, first=not initialized)
+                    initialized = True
+                    batch.clear()
             output.flush()
             os.fsync(output.fileno())
         seen.commit()
