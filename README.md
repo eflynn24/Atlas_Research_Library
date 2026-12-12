@@ -2,7 +2,7 @@
 
 Atlas is a local, metadata-first digital library. It provides the discovery and navigation experience of a large textbook and research collection without storing the books or papers themselves. The first populated pilot is built from real OpenAlex, Open Textbook Library and Open Library metadata snapshots. No PDF, EPUB or other full-text document is downloaded.
 
-[Atlas_Research_Library](http://127.0.0.1:8766)
+[Atlas_Research_Library](http://127.0.0.1:8765)
 
 ## Quick start with Docker
 
@@ -36,7 +36,7 @@ On Windows, run the same commands from WSL. The UI binds to localhost by default
 docker compose up --build
 ```
 
-The container starts the UI at [http://127.0.0.1:8765](http://127.0.0.1:8766). Data and configuration are mounted as persistent volumes; no document acquisition is started. The launcher requires `docker`, Docker Compose v2, and `curl`.
+The container starts the UI at [http://127.0.0.1:8765](http://127.0.0.1:8765). Data and configuration are mounted as persistent volumes; no document acquisition is started. The launcher requires `docker`, Docker Compose v2, and `curl`.
 
 ## Pipeline commands
 
